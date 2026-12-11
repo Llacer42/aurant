@@ -1,4 +1,6 @@
 ---
+import "../styles/global.css";
+
 const { title = "Aurant" } = Astro.props;
 ---
 
@@ -13,7 +15,10 @@ const { title = "Aurant" } = Astro.props;
 
   <body>
     <header>
-      <a href="/">AURANT</a>
+      <a class="brand" href="/">
+        <span class="brand-name">AURANT</span>
+        <span class="brand-tagline">Diseño, desarrollo y exploración relojera.</span>
+      </a>
 
       <nav>
         <a href="/">Inicio</a>

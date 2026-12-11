@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const proyectos = await getCollection("proyectos");
 ---
 
 <BaseLayout title="Proyectos">
@@ -14,6 +17,23 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
   <section>
     <h2>Todos los proyectos</h2>
-    <p>Próximamente se mostrarán aquí los proyectos de Aurant.</p>
+
+    {proyectos.length > 0 ? (
+      <ul>
+        {proyectos.map((proyecto) => (
+          <li>
+            <h3>
+              <a href={`/proyectos/${proyecto.id}/`}>
+                {proyecto.data.titulo}
+              </a>
+            </h3>
+            <p>{proyecto.data.descripcion}</p>
+            {proyecto.data.destacado && <span>Proyecto destacado</span>}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>Todavía no hay proyectos publicados.</p>
+    )}
   </section>
 </BaseLayout>

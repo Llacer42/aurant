@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const proyectos = await getCollection("proyectos");
+
+  return proyectos.map((proyecto) => ({
+    params: { id: proyecto.id },
+    props: { proyecto },
+  }));
+}
+
+const { proyecto } = Astro.props;
+const { Content } = await render(proyecto);
+---
+
+<BaseLayout title={proyecto.data.titulo}>
+  <article>
+    <a href="/proyectos/">← Volver a proyectos</a>
+
+    <header>
+      <h1>{proyecto.data.titulo}</h1>
+      <p>{proyecto.data.descripcion}</p>
+
+      {proyecto.data.destacado && <span>Proyecto destacado</span>}
+    </header>
+
+    <div>
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

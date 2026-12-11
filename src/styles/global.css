@@ -1,0 +1,281 @@
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #252b32;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --primary: #183b52;
+  --accent: #287c91;
+  --light: #f3f6f7;
+  --text: #252b32;
+  --muted: #68747c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+header {
+  min-height: 85px;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8edef;
+}
+
+header > a {
+  color: var(--primary);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+nav a {
+  color: #3e4a52;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+main {
+  width: 100%;
+  min-height: 70vh;
+}
+
+section {
+  padding: 75px 9%;
+}
+
+section h1,
+section h2,
+article h1 {
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+section h1 {
+  font-size: clamp(36px, 5vw, 58px);
+}
+
+section h2 {
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+section p {
+  max-width: 760px;
+  color: var(--muted);
+}
+
+section a:not(nav a) {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+article {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 65px 7%;
+}
+
+article header {
+  display: block;
+  padding: 45px 0;
+  border: 0;
+}
+
+article h1 {
+  font-size: clamp(36px, 5vw, 54px);
+}
+
+article > div {
+  padding-top: 20px;
+}
+
+article > div h2 {
+  margin-top: 40px;
+  color: var(--primary);
+}
+
+article > a {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+footer {
+  padding: 28px 7%;
+  background: var(--primary);
+  color: #ffffff;
+  text-align: center;
+  font-size: 13px;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    padding: 22px 5%;
+  }
+
+  nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  section {
+    padding: 50px 7%;
+  }
+
+  article {
+    padding: 45px 7%;
+  }
+}
+
+/* Portada principal */
+.hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  letter-spacing: 8px;
+}
+
+.hero-image {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  max-width: 980px;
+  max-height: 420px;
+  object-fit: cover;
+}
+
+/* Secciones de la portada */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px 9%;
+}
+
+.feature-grid section {
+  padding: 25px;
+  background: #f3f6f7;
+  border-radius: 6px;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 700px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Marca y descripción en la cabecera */
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  text-decoration: none;
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: var(--primary);
+}
+
+.brand-tagline {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: normal;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 700px) {
+  .brand {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .brand-tagline {
+    font-size: 0.75rem;
+  }
+}
+
+/* La web ocupa toda la altura de la pantalla */
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* El contenido ocupa el espacio disponible */
+main {
+  flex: 1;
+}
+
+/* El copyright queda al final */
+footer {
+  margin-top: auto;
+}

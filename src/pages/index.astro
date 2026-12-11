@@ -1,22 +1,48 @@
+
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="Inicio">
-  <section>
-    <h1>Aurant</h1>
-    <p>Diseño, desarrollo y exploración relojera.</p>
+  <section class="hero">
+    <div class="hero-content">
+      
+    </div>
+
+    <div class="hero-image">
+      <img src="/images/fotoportada.jpg" alt="Reloj diseñado por Aurant" />
+    </div>
   </section>
 
-  <section>
-    <h2>Proyectos destacados</h2>
-    <p>Una colección de proyectos relojeros concebidos y desarrollados por Aurant.</p>
-    <a href="/proyectos/">Explorar proyectos</a>
-  </section>
 
-  <section>
-    <h2>Últimas publicaciones</h2>
-    <p>Ideas, investigación y documentación del proceso de desarrollo.</p>
-    <a href="/diario/">Leer el diario</a>
-  </section>
+  <div class="feature-grid">
+    <section>
+      <h2>Sobre AURANT</h2>
+      <p>
+        AURANT es un espacio dedicado al diseño y desarrollo de relojes,
+        donde la exploración estética y técnica se unen para dar forma
+        a cada proyecto.
+      </p>
+      <a href="/sobre/">Conoce Aurant</a>
+    </section>
+
+    <section>
+      <h2>Proyectos destacados</h2>
+      <p>
+        Una colección de proyectos relojeros concebidos y desarrollados
+        por AURANT.
+      </p>
+      <a href="/proyectos/">Explorar proyectos</a>
+    </section>
+
+    <section>
+      <h2>Diario</h2>
+      <p>
+        Investigación, ideas y documentación del proceso de desarrollo
+        de cada reloj.
+      </p>
+      <a href="/diario/">Leer el diario</a>
+    </section>
+  </div>
+
 </BaseLayout>
