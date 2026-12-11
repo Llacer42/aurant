@@ -1,3 +1,4 @@
+
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
@@ -13,21 +14,127 @@ export async function getStaticPaths() {
 
 const { proyecto } = Astro.props;
 const { Content } = await render(proyecto);
+const especificaciones = proyecto.data.especificaciones;
+const entradasDiario = await getCollection("diario");
+
+const entradasRelacionadas = entradasDiario
+  .filter((entrada) => entrada.data.proyectos.includes(proyecto.id))
+  .sort(
+    (a, b) =>
+      new Date(b.data.fecha).getTime() -
+      new Date(a.data.fecha).getTime()
+  );
 ---
 
 <BaseLayout title={proyecto.data.titulo}>
-  <article>
-    <a href="/proyectos/">← Volver a proyectos</a>
+  <article class="project-detail">
 
-    <header>
+    <a class="back-link" href="/proyectos/">
+      ← Volver a proyectos
+    </a>
+
+    <header class="project-header">
+      {proyecto.data.destacado && (
+        <span class="project-featured">Proyecto destacado</span>
+      )}
       <h1>{proyecto.data.titulo}</h1>
       <p>{proyecto.data.descripcion}</p>
-
-      {proyecto.data.destacado && <span>Proyecto destacado</span>}
     </header>
 
-    <div>
-      <Content />
+    <div class="project-visuals">
+      <div class="project-main-image">
+        {proyecto.data.imagen && (
+          <img
+            src={proyecto.data.imagen}
+            alt={proyecto.data.titulo}
+          />
+        )}
+      </div>
+
+      {proyecto.data.galeria.length > 0 && (
+        <section class="project-gallery">
+          <h2>Galería</h2>
+          <div class="gallery-grid">
+            {proyecto.data.galeria.map((imagen) => (
+              <a href={imagen} target="_blank">
+                <img
+                  src={imagen}
+                  alt={`Fotografía de ${proyecto.data.titulo}`}
+                />
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
+
+    
+
+
+
+<div class="project-information">
+
+  <div class="project-information-grid">
+    <section class="project-concept">
+      <h2>Concepto</h2>
+      <p>{proyecto.data.concepto}</p>
+    </section>
+
+    {especificaciones && (
+      <section class="project-specifications">
+        <h2>Especificaciones técnicas</h2>
+        <dl>
+          {especificaciones.movimiento && <div><dt>Movimiento</dt><dd>{especificaciones.movimiento}</dd></div>}
+          {especificaciones.caja && <div><dt>Caja</dt><dd>{especificaciones.caja}</dd></div>}
+          {especificaciones.diametro && <div><dt>Diámetro</dt><dd>{especificaciones.diametro}</dd></div>}
+          {especificaciones.cristal && <div><dt>Cristal</dt><dd>{especificaciones.cristal}</dd></div>}
+          {especificaciones.resistencia && <div><dt>Resistencia al agua</dt><dd>{especificaciones.resistencia}</dd></div>}
+          {especificaciones.correa && <div><dt>Correa</dt><dd>{especificaciones.correa}</dd></div>}
+        </dl>
+      </section>
+    )}
+
+    {proyecto.data.componentes.length > 0 && (
+      <section class="project-components">
+        <h2>Componentes</h2>
+        <ul>
+          {proyecto.data.componentes.map((componente) => (
+            <li>{componente}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+
+  <section class="project-development">
+    <h2>Desarrollo</h2>
+
+    {entradasRelacionadas.length > 0 ? (
+      <div class="related-entries">
+        {entradasRelacionadas.map((entrada) => (
+          <a class="related-entry" href={`/diario/${entrada.id}/`}>
+            {entrada.data.imagen && (
+              <img src={entrada.data.imagen} alt={entrada.data.titulo} />
+            )}
+            <div>
+              <span class="diary-date">{entrada.data.fecha}</span>
+              <h3>{entrada.data.titulo}</h3>
+              <p>{entrada.data.descripcion}</p>
+              <span>Leer entrada →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <p>Todavía no hay entradas relacionadas con este proyecto.</p>
+    )}
+  </section>
+
+</div>
+
+
+
+   
+
   </article>
 </BaseLayout>

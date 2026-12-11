@@ -1,3 +1,4 @@
+
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
@@ -6,7 +7,7 @@ const proyectos = await getCollection("proyectos");
 ---
 
 <BaseLayout title="Proyectos">
-  <section>
+  <section class="projects-intro">
     <h1>Proyectos relojeros</h1>
     <p>
       Una colección de diseños y desarrollos relojeros.
@@ -15,23 +16,41 @@ const proyectos = await getCollection("proyectos");
     </p>
   </section>
 
-  <section>
+  <section class="projects-section">
     <h2>Todos los proyectos</h2>
 
     {proyectos.length > 0 ? (
-      <ul>
+      <div class="projects-grid">
         {proyectos.map((proyecto) => (
-          <li>
-            <h3>
-              <a href={`/proyectos/${proyecto.id}/`}>
-                {proyecto.data.titulo}
-              </a>
-            </h3>
-            <p>{proyecto.data.descripcion}</p>
-            {proyecto.data.destacado && <span>Proyecto destacado</span>}
-          </li>
+          <a
+            class="project-card"
+            href={`/proyectos/${proyecto.id}/`}
+          >
+            <div class="project-image">
+              {proyecto.data.imagen ? (
+                <img
+                  src={proyecto.data.imagen}
+                  alt={proyecto.data.titulo}
+                />
+              ) : (
+                <div class="project-image-placeholder">
+                  <span>Imagen próximamente</span>
+                </div>
+              )}
+            </div>
+
+            <div class="project-info">
+              {proyecto.data.destacado && (
+                <span class="project-featured">Proyecto destacado</span>
+              )}
+
+              <h3>{proyecto.data.titulo}</h3>
+              <p>{proyecto.data.descripcion}</p>
+              <span class="project-link">Ver proyecto →</span>
+            </div>
+          </a>
         ))}
-      </ul>
+      </div>
     ) : (
       <p>Todavía no hay proyectos publicados.</p>
     )}

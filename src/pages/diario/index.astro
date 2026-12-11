@@ -1,21 +1,62 @@
+
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const entradas = await getCollection("diario");
+
+const entradasOrdenadas = entradas.sort(
+  (a, b) => new Date(b.data.fecha).getTime() - new Date(a.data.fecha).getTime()
+);
 ---
 
 <BaseLayout title="Diario">
-  <section>
+  <section class="diary-intro">
     <h1>Diario</h1>
     <p>
-      Un espacio dedicado a documentar el proceso creativo y técnico
-      detrás de los proyectos de Aurant.
+      Investigación, ideas y documentación del proceso de diseño
+      y desarrollo de cada proyecto relojero.
     </p>
   </section>
 
-  <section>
-    <h2>Publicaciones</h2>
-    <p>
-      Aquí encontrarás artículos sobre investigación, diseño,
-      selección de componentes, desarrollo y evolución de cada reloj.
-    </p>
+  <section class="diary-section">
+    <h2>Todas las entradas</h2>
+
+    {entradasOrdenadas.length > 0 ? (
+      <div class="diary-grid">
+        {entradasOrdenadas.map((entrada) => (
+          <a
+            class="diary-card"
+            href={`/diario/${entrada.id}/`}
+          >
+            {entrada.data.imagen ? (
+              <div class="diary-image">
+                <img
+                  src={entrada.data.imagen}
+                  alt={entrada.data.titulo}
+                />
+              </div>
+            ) : (
+              <div class="diary-image diary-image-placeholder">
+                <span>Imagen próximamente</span>
+              </div>
+            )}
+
+            <div class="diary-info">
+              {entrada.data.destacado && (
+                <span class="diary-featured">Entrada destacada</span>
+              )}
+
+              <span class="diary-date">{entrada.data.fecha}</span>
+              <h3>{entrada.data.titulo}</h3>
+              <p>{entrada.data.descripcion}</p>
+              <span class="diary-link">Leer entrada →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <p>Todavía no hay entradas publicadas.</p>
+    )}
   </section>
 </BaseLayout>
