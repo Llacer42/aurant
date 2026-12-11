@@ -1,0 +1,35 @@
+---
+const { title = "Aurant" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aurant — Diseño, desarrollo y documentación relojera." />
+    <title>{title} | Aurant</title>
+  </head>
+
+  <body>
+    <header>
+      <a href="/">AURANT</a>
+
+      <nav>
+        <a href="/">Inicio</a>
+        <a href="/proyectos/">Proyectos</a>
+        <a href="/diario/">Diario</a>
+        <a href="/sobre/">Sobre Aurant</a>
+        <a href="/contacto/">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <p>© {new Date().getFullYear()} Aurant. Todos los derechos reservados.</p>
+    </footer>
+  </body>
+</html>
