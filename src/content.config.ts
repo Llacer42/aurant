@@ -38,7 +38,7 @@ const diario = defineCollection({
   schema: z.object({
     titulo: z.string(),
     descripcion: z.string(),
-    fecha: z.string(),
+    fecha: z.coerce.date(),
     imagen: z.string().optional(),
     destacado: z.boolean().default(false),
     proyectos: z.array(z.string()).default([]),

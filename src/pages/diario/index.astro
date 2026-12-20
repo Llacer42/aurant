@@ -10,12 +10,17 @@ const entradasOrdenadas = entradas.sort(
   (a, b) => new Date(b.data.fecha).getTime() - new Date(a.data.fecha).getTime()
 );
 
-const formatoFecha = (fecha) =>
-  new Date(`${fecha}T12:00:00`).toLocaleDateString("es-ES", {
+const formatoFecha = (fecha: Date | string): string => {
+  const fechaFinal = fecha instanceof Date
+    ? fecha
+    : new Date(`${fecha}T12:00:00`);
+
+  return fechaFinal.toLocaleDateString("es-ES", {
     day: "numeric",
     month: "long",
     year: "numeric",
   });
+};
 ---
 
 <BaseLayout title="Diario">
