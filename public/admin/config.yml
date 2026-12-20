@@ -1,0 +1,78 @@
+
+backend:
+  name: github
+  repo: Llacer42/aurant
+  branch: main
+    base_url: https://auth.aurant.es
+  auth_endpoint: /auth
+
+media_folder: "public/images"
+public_folder: "/images"
+
+locale: "es"
+
+collections:
+  # PROYECTOS
+  - name: "proyectos"
+    label: "Proyectos"
+    label_singular: "Proyecto"
+    folder: "src/content/proyectos"
+    create: true
+    identifier_field: "titulo"
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Título", name: "titulo", widget: "string" }
+      - { label: "Descripción", name: "descripcion", widget: "text" }
+      - { label: "Concepto", name: "concepto", widget: "text", required: false }
+      - { label: "Imagen principal", name: "imagen", widget: "image", required: false }
+      - label: "Galería de imágenes"
+        name: "galeria"
+        widget: "list"
+        required: false
+        field: { label: "Imagen", name: "imagen", widget: "image" }
+      - { label: "Proyecto destacado", name: "destacado", widget: "boolean", default: false }
+      - label: "Especificaciones técnicas"
+        name: "especificaciones"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "Movimiento", name: "movimiento", widget: "string", required: false }
+          - { label: "Caja", name: "caja", widget: "string", required: false }
+          - { label: "Diámetro", name: "diametro", widget: "string", required: false }
+          - { label: "Cristal", name: "cristal", widget: "string", required: false }
+          - { label: "Resistencia al agua", name: "resistencia", widget: "string", required: false }
+          - { label: "Correa", name: "correa", widget: "string", required: false }
+      - label: "Componentes"
+        name: "componentes"
+        widget: "list"
+        required: false
+        field: { label: "Componente", name: "componente", widget: "string" }
+      - { label: "Desarrollo", name: "body", widget: "markdown", required: false }
+
+  # DIARIO
+  - name: "diario"
+    label: "Diario"
+    label_singular: "Entrada"
+    folder: "src/content/diario"
+    create: true
+    identifier_field: "titulo"
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Título", name: "titulo", widget: "string" }
+      - { label: "Descripción", name: "descripcion", widget: "text" }
+      - { label: "Fecha", name: "fecha", widget: "date", format: "YYYY-MM-DD" }
+      - { label: "Imagen", name: "imagen", widget: "image", required: false }
+      - { label: "Entrada destacada", name: "destacado", widget: "boolean", default: false }
+      - label: "Proyectos relacionados"
+        name: "proyectos"
+        widget: "relation"
+        collection: "proyectos"
+        search_fields: ["titulo"]
+        display_fields: ["titulo"]
+        value_field: "{{slug}}"
+        multiple: true
+      - { label: "Contenido del artículo", name: "body", widget: "markdown" }

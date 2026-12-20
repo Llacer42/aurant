@@ -14,6 +14,12 @@ export async function getStaticPaths() {
 
 const { entrada } = Astro.props;
 const { Content } = await render(entrada);
+
+const todosLosProyectos = await getCollection("proyectos");
+
+const proyectosRelacionados = todosLosProyectos.filter((proyecto) =>
+  entrada.data.proyectos.includes(proyecto.id)
+);
 ---
 
 <BaseLayout title={entrada.data.titulo}>
@@ -46,6 +52,33 @@ const { Content } = await render(entrada);
       <Content />
     </div>
 
+    {proyectosRelacionados.length > 0 && (
+      <section class="diary-related-projects">
+        <h2>Proyectos relacionados</h2>
+
+        <div class="diary-projects-grid">
+          {proyectosRelacionados.map((proyecto) => (
+            <a
+              class="diary-project-card"
+              href={`/proyectos/${proyecto.id}/`}
+            >
+              {proyecto.data.imagen && (
+                <img
+                  src={proyecto.data.imagen}
+                  alt={proyecto.data.titulo}
+                />
+              )}
+
+              <div>
+                <h3>{proyecto.data.titulo}</h3>
+                <p>{proyecto.data.descripcion}</p>
+                <span>Ver proyecto →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
   </article>
 </BaseLayout>
-

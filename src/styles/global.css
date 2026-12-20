@@ -719,5 +719,111 @@ footer {
   }
 }
 
+/* Proyectos relacionados en el Diario */
 
+.diary-related-projects {
+  margin-top: 60px;
+  padding-top: 30px;
+  border-top: 1px solid var(--light);
+}
 
+.diary-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.diary-project-card {
+  display: flex;
+  gap: 18px;
+  padding: 15px;
+  background: var(--light);
+  border-radius: 5px;
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.diary-project-card:hover {
+  transform: translateY(-3px);
+}
+
+.diary-project-card img {
+  width: 130px;
+  height: 110px;
+  object-fit: cover;
+}
+
+.diary-project-card h3 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.diary-project-card p {
+  font-size: 0.85rem;
+}
+
+.diary-project-card span {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+@media (max-width: 700px) {
+  .diary-projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Etiquetas de proyectos relacionados en el Diario */
+
+.diary-related-label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.diary-related-label span {
+  display: inline-block;
+  padding: 5px 9px;
+  background: #e5eaed;
+  border-radius: 3px;
+  color: var(--primary);
+  font-size: 0.75rem;
+}
+
+/* Ajuste de imágenes en las tarjetas del Diario */
+.diary-image {
+  width: 100%;
+  height: 170px;
+  overflow: hidden;
+  background: #e5eaed;
+}
+
+.diary-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.diary-info {
+  padding: 18px;
+}
+
+/* Imagen principal de las entradas del Diario */
+.diary-main-image {
+  width: 100%;
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.diary-main-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+}

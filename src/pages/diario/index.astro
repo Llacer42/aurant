@@ -4,10 +4,18 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
 const entradas = await getCollection("diario");
+const proyectos = await getCollection("proyectos");
 
 const entradasOrdenadas = entradas.sort(
   (a, b) => new Date(b.data.fecha).getTime() - new Date(a.data.fecha).getTime()
 );
+
+const formatoFecha = (fecha) =>
+  new Date(`${fecha}T12:00:00`).toLocaleDateString("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 ---
 
 <BaseLayout title="Diario">
@@ -24,36 +32,45 @@ const entradasOrdenadas = entradas.sort(
 
     {entradasOrdenadas.length > 0 ? (
       <div class="diary-grid">
-        {entradasOrdenadas.map((entrada) => (
-          <a
-            class="diary-card"
-            href={`/diario/${entrada.id}/`}
-          >
-            {entrada.data.imagen ? (
-              <div class="diary-image">
-                <img
-                  src={entrada.data.imagen}
-                  alt={entrada.data.titulo}
-                />
-              </div>
-            ) : (
-              <div class="diary-image diary-image-placeholder">
-                <span>Imagen próximamente</span>
-              </div>
-            )}
+        {entradasOrdenadas.map((entrada) => {
+          const proyectosRelacionados = proyectos.filter((proyecto) =>
+            entrada.data.proyectos.includes(proyecto.id)
+          );
 
-            <div class="diary-info">
-              {entrada.data.destacado && (
-                <span class="diary-featured">Entrada destacada</span>
+          return (
+            <a class="diary-card" href={`/diario/${entrada.id}/`}>
+              {entrada.data.imagen ? (
+                <div class="diary-image">
+                  <img src={entrada.data.imagen} alt={entrada.data.titulo} />
+                </div>
+              ) : (
+                <div class="diary-image diary-image-placeholder">
+                  <span>Imagen próximamente</span>
+                </div>
               )}
 
-              <span class="diary-date">{entrada.data.fecha}</span>
-              <h3>{entrada.data.titulo}</h3>
-              <p>{entrada.data.descripcion}</p>
-              <span class="diary-link">Leer entrada →</span>
-            </div>
-          </a>
-        ))}
+              <div class="diary-info">
+                {entrada.data.destacado && (
+                  <span class="diary-featured">Entrada destacada</span>
+                )}
+
+                <span class="diary-date">{formatoFecha(entrada.data.fecha)}</span>
+                <h3>{entrada.data.titulo}</h3>
+                <p>{entrada.data.descripcion}</p>
+
+                {proyectosRelacionados.length > 0 && (
+                  <div class="diary-related-label">
+                    {proyectosRelacionados.map((proyecto) => (
+                      <span>{proyecto.data.titulo}</span>
+                    ))}
+                  </div>
+                )}
+
+                <span class="diary-link">Leer entrada →</span>
+              </div>
+            </a>
+          );
+        })}
       </div>
     ) : (
       <p>Todavía no hay entradas publicadas.</p>
