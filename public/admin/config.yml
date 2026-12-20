@@ -22,21 +22,48 @@ collections:
     slug: "{{slug}}"
     extension: "md"
     format: "frontmatter"
+
     fields:
-      - { label: "Título", name: "titulo", widget: "string" }
-      - { label: "Descripción", name: "descripcion", widget: "text" }
-      - { label: "Concepto", name: "concepto", widget: "text", required: false }
-      - { label: "Imagen principal", name: "imagen", widget: "image", required: false }
+      - label: "Título"
+        name: "titulo"
+        widget: "string"
+
+      - label: "Descripción"
+        name: "descripcion"
+        widget: "text"
+        hint: "Breve presentación del reloj."
+
+      - label: "Concepto"
+        name: "concepto"
+        widget: "text"
+        required: false
+
+      - label: "Imagen principal"
+        name: "imagen"
+        widget: "image"
+        required: false
+
       - label: "Galería de imágenes"
         name: "galeria"
         widget: "list"
         required: false
-        field: { label: "Imagen", name: "imagen", widget: "image" }
-      - { label: "Proyecto destacado", name: "destacado", widget: "boolean", default: false }
+        label_singular: "Fotografía"
+        field:
+          label: "Imagen"
+          name: "imagen"
+          widget: "image"
+
+      - label: "Proyecto destacado"
+        name: "destacado"
+        widget: "boolean"
+        default: false
+
       - label: "Especificaciones técnicas"
         name: "especificaciones"
         widget: "object"
         required: false
+        collapsed: true
+        summary: "Datos técnicos del reloj"
         fields:
           - { label: "Movimiento", name: "movimiento", widget: "string", required: false }
           - { label: "Caja", name: "caja", widget: "string", required: false }
@@ -44,12 +71,21 @@ collections:
           - { label: "Cristal", name: "cristal", widget: "string", required: false }
           - { label: "Resistencia al agua", name: "resistencia", widget: "string", required: false }
           - { label: "Correa", name: "correa", widget: "string", required: false }
+
       - label: "Componentes"
         name: "componentes"
         widget: "list"
         required: false
-        field: { label: "Componente", name: "componente", widget: "string" }
-      - { label: "Desarrollo", name: "body", widget: "markdown", required: false }
+        label_singular: "Componente"
+        field:
+          label: "Componente"
+          name: "componente"
+          widget: "string"
+
+      - label: "Desarrollo"
+        name: "body"
+        widget: "richtext"
+        required: false
 
   # DIARIO
   - name: "diario"
@@ -61,12 +97,33 @@ collections:
     slug: "{{slug}}"
     extension: "md"
     format: "frontmatter"
+
     fields:
-      - { label: "Título", name: "titulo", widget: "string" }
-      - { label: "Descripción", name: "descripcion", widget: "text" }
-      - { label: "Fecha", name: "fecha", widget: "date", format: "YYYY-MM-DD" }
-      - { label: "Imagen", name: "imagen", widget: "image", required: false }
-      - { label: "Entrada destacada", name: "destacado", widget: "boolean", default: false }
+      - label: "Título"
+        name: "titulo"
+        widget: "string"
+
+      - label: "Descripción"
+        name: "descripcion"
+        widget: "text"
+        hint: "Resumen breve que aparecerá en las tarjetas del diario."
+
+      - label: "Fecha"
+        name: "fecha"
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+
+      - label: "Imagen"
+        name: "imagen"
+        widget: "image"
+        required: false
+
+      - label: "Entrada destacada"
+        name: "destacado"
+        widget: "boolean"
+        default: false
+
       - label: "Proyectos relacionados"
         name: "proyectos"
         widget: "relation"
@@ -75,4 +132,7 @@ collections:
         display_fields: ["titulo"]
         value_field: "{{slug}}"
         multiple: true
-      - { label: "Contenido del artículo", name: "body", widget: "markdown" }
+
+      - label: "Contenido del artículo"
+        name: "body"
+        widget: "richtext"

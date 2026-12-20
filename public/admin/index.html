@@ -1,11 +1,37 @@
+
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f7f7f5" />
     <title>Administración | Aurant</title>
+    <link rel="stylesheet" href="/admin/admin.css" />
   </head>
+
   <body>
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <header class="aurant-admin-header">
+      <a href="/" class="aurant-admin-brand">
+        AURANT
+      </a>
+
+      <span class="aurant-admin-divider"></span>
+
+      <span class="aurant-admin-label">
+        Administración
+      </span>
+
+      <a href="/" class="aurant-admin-back">
+        Volver a la web ↗
+      </a>
+    </header>
+
+    <main id="nc-root"></main>
+
+    <script
+      defer
+      src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"
+    ></script>
   </body>
 </html>
