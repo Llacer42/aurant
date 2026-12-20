@@ -14,6 +14,7 @@ especificaciones:
   cristal: si
   resistencia: no se jaja
   correa: de la que pincha los pelitos
-componentes: []
+componentes:
+  - Metal metalico
 ---
 Se ha montado en la forja del monte del destino.
