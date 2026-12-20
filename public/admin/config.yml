@@ -3,7 +3,7 @@ backend:
   name: github
   repo: Llacer42/aurant
   branch: main
-    base_url: https://auth.aurant.es
+  base_url: https://auth.aurant.es
   auth_endpoint: /auth
 
 media_folder: "public/images"
