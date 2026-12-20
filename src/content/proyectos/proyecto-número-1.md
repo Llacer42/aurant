@@ -1,6 +1,7 @@
 ---
 titulo: Proyecto Número 1
 descripcion: El primer reloj de la marca Aurant de papú
+concepto: El primer reloj de la marca Aurant de papú ole ole papuchi guapo i barbut
 imagen: /images/qqq.jpg
 galeria:
   - /images/relojproyecto1.jpg
