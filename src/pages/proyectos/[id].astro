@@ -17,6 +17,9 @@ const { Content } = await render(proyecto);
 const especificaciones = proyecto.data.especificaciones;
 const entradasDiario = await getCollection("diario");
 
+const imagenPrincipal =
+  proyecto.data.imagen || proyecto.data.galeria[0];
+
 const entradasRelacionadas = entradasDiario
   .filter((entrada) => entrada.data.proyectos.includes(proyecto.id))
   .sort(
@@ -43,9 +46,10 @@ const entradasRelacionadas = entradasDiario
 
     <div class="project-visuals">
       <div class="project-main-image">
-        {proyecto.data.imagen && (
+        {imagenPrincipal && (
           <img
-            src={proyecto.data.imagen}
+            id="project-main-image"
+            src={imagenPrincipal}
             alt={proyecto.data.titulo}
           />
         )}
@@ -54,87 +58,125 @@ const entradasRelacionadas = entradasDiario
       {proyecto.data.galeria.length > 0 && (
         <section class="project-gallery">
           <h2>Galería</h2>
+
           <div class="gallery-grid">
-            {proyecto.data.galeria.map((imagen) => (
-              <a href={imagen} target="_blank">
+            {proyecto.data.galeria.map((imagen, index) => (
+              <button
+                type="button"
+                class:list={[
+                  "gallery-thumbnail",
+                  { active: imagen === imagenPrincipal }
+                ]}
+                data-gallery-image={imagen}
+                data-gallery-alt={`Fotografía de ${proyecto.data.titulo}`}
+                aria-label={`Ver fotografía ${index + 1}`}
+                aria-pressed={imagen === imagenPrincipal ? "true" : "false"}
+              >
                 <img
                   src={imagen}
-                  alt={`Fotografía de ${proyecto.data.titulo}`}
+                  alt={`Fotografía ${index + 1} de ${proyecto.data.titulo}`}
                 />
-              </a>
+              </button>
             ))}
           </div>
         </section>
       )}
     </div>
 
-    
+    <div class="project-information">
 
+      <div class="project-information-grid">
+        {proyecto.data.concepto && (
+          <section class="project-concept">
+            <h2>Concepto</h2>
+            <p>{proyecto.data.concepto}</p>
+          </section>
+        )}
 
+        {especificaciones && (
+          <section class="project-specifications">
+            <h2>Especificaciones técnicas</h2>
+            <dl>
+              {especificaciones.movimiento && <div><dt>Movimiento</dt><dd>{especificaciones.movimiento}</dd></div>}
+              {especificaciones.caja && <div><dt>Caja</dt><dd>{especificaciones.caja}</dd></div>}
+              {especificaciones.diametro && <div><dt>Diámetro</dt><dd>{especificaciones.diametro}</dd></div>}
+              {especificaciones.cristal && <div><dt>Cristal</dt><dd>{especificaciones.cristal}</dd></div>}
+              {especificaciones.resistencia && <div><dt>Resistencia al agua</dt><dd>{especificaciones.resistencia}</dd></div>}
+              {especificaciones.correa && <div><dt>Correa</dt><dd>{especificaciones.correa}</dd></div>}
+            </dl>
+          </section>
+        )}
 
-<div class="project-information">
-
-  <div class="project-information-grid">
-    <section class="project-concept">
-      <h2>Concepto</h2>
-      <p>{proyecto.data.concepto}</p>
-    </section>
-
-    {especificaciones && (
-      <section class="project-specifications">
-        <h2>Especificaciones técnicas</h2>
-        <dl>
-          {especificaciones.movimiento && <div><dt>Movimiento</dt><dd>{especificaciones.movimiento}</dd></div>}
-          {especificaciones.caja && <div><dt>Caja</dt><dd>{especificaciones.caja}</dd></div>}
-          {especificaciones.diametro && <div><dt>Diámetro</dt><dd>{especificaciones.diametro}</dd></div>}
-          {especificaciones.cristal && <div><dt>Cristal</dt><dd>{especificaciones.cristal}</dd></div>}
-          {especificaciones.resistencia && <div><dt>Resistencia al agua</dt><dd>{especificaciones.resistencia}</dd></div>}
-          {especificaciones.correa && <div><dt>Correa</dt><dd>{especificaciones.correa}</dd></div>}
-        </dl>
-      </section>
-    )}
-
-    {proyecto.data.componentes.length > 0 && (
-      <section class="project-components">
-        <h2>Componentes</h2>
-        <ul>
-          {proyecto.data.componentes.map((componente) => (
-            <li>{componente}</li>
-          ))}
-        </ul>
-      </section>
-    )}
-  </div>
-
-  <section class="project-development">
-    <h2>Desarrollo</h2>
-
-    {entradasRelacionadas.length > 0 ? (
-      <div class="related-entries">
-        {entradasRelacionadas.map((entrada) => (
-          <a class="related-entry" href={`/diario/${entrada.id}/`}>
-            {entrada.data.imagen && (
-              <img src={entrada.data.imagen} alt={entrada.data.titulo} />
-            )}
-            <div>
-              <span class="diary-date">{entrada.data.fecha}</span>
-              <h3>{entrada.data.titulo}</h3>
-              <p>{entrada.data.descripcion}</p>
-              <span>Leer entrada →</span>
-            </div>
-          </a>
-        ))}
+        {proyecto.data.componentes.length > 0 && (
+          <section class="project-components">
+            <h2>Componentes</h2>
+            <ul>
+              {proyecto.data.componentes.map((componente) => (
+                <li>{componente}</li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
-    ) : (
-      <p>Todavía no hay entradas relacionadas con este proyecto.</p>
-    )}
-  </section>
 
-</div>
+      <section class="project-development">
+        <h2>Desarrollo</h2>
 
+        <Content />
 
+        {entradasRelacionadas.length > 0 ? (
+          <div class="related-entries">
+            {entradasRelacionadas.map((entrada) => (
+              <a class="related-entry" href={`/diario/${entrada.id}/`}>
+                {entrada.data.imagen && (
+                  <img src={entrada.data.imagen} alt={entrada.data.titulo} />
+                )}
+                <div>
+                  <span class="diary-date">{entrada.data.fecha}</span>
+                  <h3>{entrada.data.titulo}</h3>
+                  <p>{entrada.data.descripcion}</p>
+                  <span>Leer entrada →</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p>Todavía no hay entradas relacionadas con este proyecto.</p>
+        )}
+      </section>
 
-   
-
+    </div>
   </article>
 </BaseLayout>
+
+<script>
+  const mainImage = document.querySelector<HTMLImageElement>(
+    "#project-main-image"
+  );
+
+  const thumbnails = document.querySelectorAll<HTMLButtonElement>(
+    ".gallery-thumbnail"
+  );
+
+  thumbnails.forEach((thumbnail) => {
+    thumbnail.addEventListener("click", () => {
+      if (!mainImage) return;
+
+      const image = thumbnail.dataset.galleryImage;
+      const alt = thumbnail.dataset.galleryAlt;
+
+      if (!image) return;
+
+      mainImage.src = image;
+      mainImage.alt = alt || "";
+
+      thumbnails.forEach((item) => {
+        item.classList.remove("active");
+        item.setAttribute("aria-pressed", "false");
+      });
+
+      thumbnail.classList.add("active");
+      thumbnail.setAttribute("aria-pressed", "true");
+    });
+  });
+</script>
