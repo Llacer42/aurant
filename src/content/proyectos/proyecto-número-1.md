@@ -1,0 +1,18 @@
+---
+titulo: Proyecto Número 1
+descripcion: El primer reloj de la marca Aurant de papú
+imagen: /images/qqq.jpg
+galeria:
+  - /images/relojproyecto1.jpg
+  - /images/fotopryecto123.jpg
+destacado: false
+especificaciones:
+  movimiento: sensual
+  caja: claro
+  diametro: 42mm
+  cristal: si
+  resistencia: no se jaja
+  correa: de la que pincha los pelitos
+componentes: []
+---
+Se ha montado en la forja del monte del destino.
