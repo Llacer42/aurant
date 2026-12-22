@@ -1,0 +1,14 @@
+{
+  "titulo": "Sobre Aurant",
+  "intro": "Aurant es un proyecto independiente dedicado al diseño, desarrollo y exploración del mundo de la relojería.",
+  "secciones": [
+    {
+      "titulo": "Filosofía",
+      "texto": "Cada reloj nace de una idea y evoluciona a través de un proceso de investigación, experimentación y desarrollo."
+    },
+    {
+      "titulo": "Metodología",
+      "texto": "Desde el concepto inicial hasta la selección de componentes y el ensamblaje, cada etapa forma parte del proyecto."
+    }
+  ]
+}

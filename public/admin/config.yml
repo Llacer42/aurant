@@ -136,3 +136,35 @@ collections:
       - label: "Contenido del artículo"
         name: "body"
         widget: "richtext"
+
+  # PÁGINAS
+  - name: "paginas"
+    label: "Páginas"
+    files:
+      - name: "portada"
+        label: "Portada"
+        file: "src/data/portada.json"
+        fields:
+          - { label: "Frase principal", name: "frase", widget: "string" }
+      - name: "sobre"
+        label: "Sobre Aurant"
+        file: "src/data/sobre.json"
+        fields:
+          - { label: "Título", name: "titulo", widget: "string" }
+          - { label: "Introducción", name: "intro", widget: "text" }
+          - label: "Apartados"
+            name: "secciones"
+            label_singular: "Apartado"
+            widget: "list"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Texto", name: "texto", widget: "text" }
+      - name: "contacto"
+        label: "Contacto"
+        file: "src/data/contacto.json"
+        fields:
+          - { label: "Título", name: "titulo", widget: "string" }
+          - { label: "Introducción", name: "intro", widget: "text" }
+          - { label: "Subtítulo", name: "subtitulo", widget: "string" }
+          - { label: "Texto", name: "texto", widget: "text" }
+          - { label: "Correo de contacto", name: "email", widget: "string", required: false }
