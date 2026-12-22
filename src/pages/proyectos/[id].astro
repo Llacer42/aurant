@@ -132,7 +132,7 @@ const entradasRelacionadas = entradasDiario
                   <img src={entrada.data.imagen} alt={entrada.data.titulo} />
                 )}
                 <div>
-                  <span class="diary-date">{entrada.data.fecha}</span>
+                  <span class="diary-date">{entrada.data.fecha.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</span>
                   <h3>{entrada.data.titulo}</h3>
                   <p>{entrada.data.descripcion}</p>
                   <span>Leer entrada →</span>

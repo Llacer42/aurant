@@ -34,7 +34,7 @@ const proyectosRelacionados = todosLosProyectos.filter((proyecto) =>
         <span class="diary-featured">Entrada destacada</span>
       )}
 
-      <span class="diary-date">{entrada.data.fecha}</span>
+      <span class="diary-date">{entrada.data.fecha.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</span>
       <h1>{entrada.data.titulo}</h1>
       <p>{entrada.data.descripcion}</p>
     </header>
